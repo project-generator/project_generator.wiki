@@ -1,5 +1,4 @@
 <a name='Records'/>
-## Records
 
 Records are written using YAML syntax. There are 3 types of records
 
@@ -104,7 +103,7 @@ Available common  attributes:
  -   source_files_lib - libraries
  -   macros - macros
 
-<a name='Tool specific attributes'/>
+<a name='Tool_specific_attributes'/>
 ### Tool specific attributes
 
 They are used to set tool specific options.
