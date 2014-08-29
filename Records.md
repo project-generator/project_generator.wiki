@@ -13,17 +13,16 @@ Important note, **all paths in records require to be defined with a full path (f
 It defines all projects available for repository. It can consist of one or more projects. Each project includes other records - one project definition file and many modules.
 
 <pre>
-projects:
-    k20_blinky:
-        - tools/records/common.yaml
-        - tools/records/k20_cmsis.yaml
-        - tools/records/k20_target.yaml
-        - tools/records/projects/k20_blinky.yaml
-    lpc1768_blinky:
-        - tools/records/common.yaml
-        - tools/records/lpc1768_cmsis.yaml
-        - tools/records/lpc1768_target.yaml
-        - tools/records/projects/lpc1768_blinky.yaml
+k20_blinky:
+    - tools/records/common.yaml
+    - tools/records/k20_cmsis.yaml
+    - tools/records/k20_target.yaml
+    - tools/records/projects/k20_blinky.yaml
+lpc1768_blinky:
+    - tools/records/common.yaml
+    - tools/records/lpc1768_cmsis.yaml
+    - tools/records/lpc1768_target.yaml
+    - tools/records/projects/lpc1768_blinky.yaml
 </pre>
 
 <a name='Project_definition_file'/>
@@ -32,20 +31,19 @@ projects:
 This is a unique record file. It defines specific attributs for specified project.
 
 <pre>
-lpc1768_blinky:
-    name:
-        - lpc1768_blinky
-    core:
-        - cortex-m3
-    common:
-        include_paths:
-            - examples/blinky
-        source_paths:
-            - examples/blinky
-        source_files:
-            - examples/blinky/main.cpp
-        macros:
-            - TARGET_LPC1768
+name:
+    - lpc1768_blinky
+core:
+    - cortex-m3
+common:
+    include_paths:
+        - examples/blinky
+    source_paths:
+        - examples/blinky
+    source_files:
+        - examples/blinky/main.cpp
+    macros:
+        - TARGET_LPC1768
 </pre>
 
 <a name='Module_file'/>
@@ -54,24 +52,23 @@ lpc1768_blinky:
 This is a file which defines a module. A module is bunch of files with common attributes. For instance, if there are target specific files, we can create a new module named target_specific.yaml file and define all attributes specific for that module.
 
 <pre>
-lpc1768_cmsis:
-    common:
-        group_name:
-            lpc1768_cmsis
-        include_paths:
-            - targets/cmsis/TARGET_NXP/TARGET_LPC176X
+common:
+    group_name:
+        lpc1768_cmsis
+    include_paths:
+        - targets/cmsis/TARGET_NXP/TARGET_LPC176X
+    source_paths:
+        - targets/cmsis/TARGET_NXP/TARGET_LPC176X
+    source_files:
+            - targets/cmsis/TARGET_NXP/TARGET_LPC176X/cmsis_nvic.c
+tool_specific:
+    gcc_arm:
         source_paths:
-            - targets/cmsis/TARGET_NXP/TARGET_LPC176X
+            - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM
         source_files:
-                - targets/cmsis/TARGET_NXP/TARGET_LPC176X/cmsis_nvic.c
-    tool_specific:
-        gcc_arm:
-            source_paths:
-                - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM
-            source_files:
-                - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM/startup_LPC17xx.s
-            linker_file:
-                - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM/LPC1768.ld
+            - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM/startup_LPC17xx.s
+        linker_file:
+            - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM/LPC1768.ld
 </pre>
 
 ## Records attributes
@@ -82,15 +79,14 @@ lpc1768_cmsis:
 Common attributes are generic, so any file, macro or path defined as common, will be be available for any tool selected.
 
 <pre>
-name_of_the_file:
-    common:
-        group_name:
-            - my_new_group
-        source_files:
-            - source.c
-            - assembly_file.s
-        macros:
-            - MY_NEW_MACRO
+common:
+    group_name:
+        - my_new_group
+    source_files:
+        - source.c
+        - assembly_file.s
+    macros:
+        - MY_NEW_MACRO
 </pre>
 
 Available common  attributes:
@@ -110,18 +106,17 @@ They are used to set tool specific options.
 As an example, each tool has own the linker command file. If there's a project supported at least 2 tool they need to specify a linker command file for each tool.
 
 <pre>
-name_of_the_file:
-    tool_specific:
-        source_files:
-            - source.c
-            - assembly_file.s
-        linker_file:
-            - linker.ld
-        macros:
-            - MY_NEW_MACRO
-        misc:
-            optimization:
-                - O3
+tool_specific:
+    source_files:
+        - source.c
+        - assembly_file.s
+    linker_file:
+        - linker.ld
+    macros:
+        - MY_NEW_MACRO
+    misc:
+        optimization:
+            - O3
 </pre>
 
 Available tool_specific attributes:

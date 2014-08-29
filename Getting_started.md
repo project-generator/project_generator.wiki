@@ -38,72 +38,62 @@ Important note, **all paths in records require to be defined with a full path (f
 As a first step, create a record of projects list file.
 
 <pre>
-projects:
-    kl25z_blinky:
-        - tools/records/kl25z_cmsis.yaml
-        - tools/records/kl25z_target.yaml
-        - tools/records/kl25z_blinky.yaml
+kl25z_blinky:
+    - tools/records/kl25z_cmsis.yaml
+    - tools/records/kl25z_target.yaml
+    - tools/records/kl25z_blinky.yaml
 </pre>
 
 There is one project defined, named kl25z_blinky. It consists of 3 modules (3 yaml records).
 
-How does kl25z_blinky look like?
+How does kl25z_blinky projects list file look like?
 
 <pre>
-kl25z_blinky:
-    name:
-        - kl25z_blinky
-    core:
-        - cortex-m0+
-    common:
-        include_paths:
-            - examples/blinky
-        source_paths:
-            - examples/blinky
-        source_files:
-            - examples/blinky/main.cpp
+name:
+    - kl25z_blinky
+core:
+    - cortex-m0+
+common:
+    include_paths:
+        - examples/blinky
+    source_paths:
+        - examples/blinky
+    source_files:
+        - examples/blinky/main.cpp
+    macros:
+        - ALLOWED_GENERIC_TICKER
+tool_specific:
+    uvision:
+        mcu:
+            - MKL25Z128xxx4
         macros:
-            - ALLOWED_GENERIC_TICKER
-    tool_specific:
-        uvision:
-            mcu:
-                - MKL25Z128xxx4
-            macros:
-                - MY_NICE_MACRO_VALID_ONLY_FOR_UVISION
-            misc:
-                Cads:
-                    MiscControls:
-                        - --debug
-                        - -g
-                        - --gnu
-                    Optim:
-                        - 1
-                    uC99:
-                        - enable
-                    OneElfS:
-                        - enable
-        gcc_arm:
-            mcu:
-                - MKL25Z128xxx4
-            misc:
-                libraries:
-                    - m
-                    - gcc
-                    - c
-                    - nosys
-                optimization:
-                    - O1
-                compiler_options:
-                    - g
-                    - ggdb
-                    - Wall
-                    - fno-strict-aliasing
-                    - ffunction-sections
-                    - fdata-sections
-                    - fno-exceptions
-                    - fno-delete-null-pointer-checks
-                    - fmessage-length=0
-                    - fno-builtin
+            - MY_NICE_MACRO_VALID_ONLY_FOR_UVISION
+        misc:
+            Cads:
+                MiscControls:
+                    - --debug
+                    - -g
+                    - --gnu
+                Optim:
+                    - 1
+                uC99:
+                    - enable
+                OneElfS:
+                    - enable
+    gcc_arm:
+        mcu:
+            - MKL25Z128xxx4
+        misc:
+            libraries:
+                - m
+                - nosys
+            optimization:
+                - O1
+            compiler_options:
+                - g
+                - ggdb
+                - Wall
+                - fno-strict-aliasing
 </pre>
 
 The KL25Z blinky project is defined for uVision and GCC ARM. There are common attributes (generic) and tool specific. Each ide has own attributes, which are parsed by specific ide parser class. The common attributes are parsed by yaml parser class.
