@@ -111,6 +111,8 @@ The other 2 yaml records file (cmsis, target) follow the same syntax, they defin
 
 ### How to generate a project
 
+**All scripts should be run from the projects tools directory**
+
 There's main file export.py, which accepts arguments. For more help, type export.py --help, to see all available options.
 
 Available arguments for export.py are :

@@ -2,10 +2,13 @@
 * [[Getting started | Getting_started]]
 
 * [[Records]]
-  * [[Common attributes]]
-  * [[Tool specific attributes - uVision]]
-  * [[Tool specific attributes - IAR]]
-  * [[Tool specific attributes - GCC ARM]]
+  * [[Projects list file | Records#wiki-Projects_list_file]]
+  * [[Project definition file | Records#wiki-Project_definition_file]]
+  * [[Module file | Records#wiki-Module_file]]
+  * [[Common attributes | Records#wiki-Common_attributes]]
+  * [[Tool specific attributes - uVision | Records#wiki-Attributes_uvision]]
+  * [[Tool specific attributes - IAR | Records#wiki-Attributes_iar]]
+  * [[Tool specific attributes - Makefile - GCC ARM | Records#wiki-Attributes_makefile_gcc_arm]]
 
 * [[Templates]]
   * [[uVision template file]]
