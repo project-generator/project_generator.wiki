@@ -13,6 +13,10 @@
   * [[IAR attributes | Tools#wiki-iar]]
   * [[Makefile (GCC ARM) - attributes | Tools#wiki-makefile_gcc_arm]]
 
+* [[Adding new target | Contribution]]
+ * [[uVision | Contribution#wiki-uVision]]
+ * [[IAR | Contribution#wiki-IAR]]
+
 * [[Templates]]
   * [[uVision template file | Templates#wiki-uvision]]
   * [[IAR template file | Templates#wiki-iar]]
