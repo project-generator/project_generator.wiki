@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Getting started | Getting started]]
+* [[Getting started | Getting_started]]
 
 * [[Records]]
   * [[Common attributes]]

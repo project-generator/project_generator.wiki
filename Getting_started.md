@@ -13,7 +13,7 @@ This is how the directory tree for project generator should look like
         +---records
 </pre>
 
-There is the folder records. What does it include? There should be defined records for projects.
+There is the folder records. What does it include? There should be defined records for projects. The location can be anywhere, but recommended to be in tools as they are bounded to project_generator.
 
 What is it record?
 
@@ -31,9 +31,87 @@ This is a file which defines a module. A module is bunch of files with common at
 
 Once you set up records (list of projects, project file and modules), start using export script to generate projects.
 
+Important note, **all paths in records require to be defined with a full path (from the root directory)**.
+
+### Create records for a project
+
+As a first step, create a record of projects list file.
+
+<pre>
+projects:
+    kl25z_blinky:
+        - tools/records/kl25z_cmsis.yaml
+        - tools/records/kl25z_target.yaml
+        - tools/records/kl25z_blinky.yaml
+</pre>
+
+There is one project defined, named kl25z_blinky. It consists of 3 modules (3 yaml records).
+
+How does kl25z_blinky look like?
+
+<pre>
+kl25z_blinky:
+    name:
+        - kl25z_blinky
+    core:
+        - cortex-m0+
+    common:
+        include_paths:
+            - examples/blinky
+        source_paths:
+            - examples/blinky
+        source_files:
+            - examples/blinky/main.cpp
+        macros:
+            - ALLOWED_GENERIC_TICKER
+    tool_specific:
+        uvision:
+            mcu:
+                - MKL25Z128xxx4
+            macros:
+                - MY_NICE_MACRO_VALID_ONLY_FOR_UVISION
+            misc:
+                Cads:
+                    MiscControls:
+                        - --debug
+                        - -g
+                        - --gnu
+                    Optim:
+                        - 1
+                    uC99:
+                        - enable
+                    OneElfS:
+                        - enable
+        gcc_arm:
+            mcu:
+                - MKL25Z128xxx4
+            misc:
+                libraries:
+                    - m
+                    - gcc
+                    - c
+                    - nosys
+                optimization:
+                    - O1
+                compiler_options:
+                    - g
+                    - ggdb
+                    - Wall
+                    - fno-strict-aliasing
+                    - ffunction-sections
+                    - fdata-sections
+                    - fno-exceptions
+                    - fno-delete-null-pointer-checks
+                    - fmessage-length=0
+                    - fno-builtin
+</pre>
+
+The KL25Z blinky project is defined for uVision and GCC ARM. There are common attributes (generic) and tool specific. Each ide has own attributes, which are parsed by specific ide parser class. The common attributes are parsed by yaml parser class.
+The other 2 yaml records file (cmsis, target) follow the same syntax, they define linker file, core files and target specific files as a driver for kl25z for example. Once we have records defined, we should be able to generate a project.
+
 ### How to generate a project
 
-There's main file export.py, whaich accepts arguments. For more help, type export.py --help, to see all available options.
+There's main file export.py, which accepts arguments. For more help, type export.py --help, to see all available options.
 
 Available arguments for export.py are :
 <pre>
@@ -53,6 +131,6 @@ project/tools>python project_generator/export.py -f records/projects.yaml
 The projects are genereted in the root directory, under the generated_projects.
 
 ### More information
-For further information, how to add a new MCU, a new IDE, how to write new record for a project, or how data are parsed, look at the other available wiki pages.
+For further information, how to add a new MCU, a new IDE, or how data are parsed, look at the other available wiki pages.
 
 Sharing is caring - If you find an issue, any limitation, or possible improvements, please report it here on github. Any feedback is appreciated !
