@@ -2,7 +2,7 @@
 Each tool has specific definition for MCU. To be able to have one generic template, that definition needs to be defined by a user, if it's not already in the tool's definition file. There's a dictionary named MCU_def which contains all supported MCU.
 
 <a name='uVision'/>
-uVision MCU definitions are located in the file uvision_mcu_definitions.py.
+uVision MCU definitions are located in the file uvision_definitions.py.
 
 <pre>
 MCU_def = {
@@ -26,7 +26,7 @@ How to get all this information for a new mcu? Create a new project in uVision, 
 Once you specified all needed information, test to build your project and check if the correct target is set in the uVision project.
 
 <a name='IAR'/>
-IAR MCU definitions are located in the file iar_mcu_definitions.py.
+IAR MCU definitions are located in the file iar_definitions.py.
 
 <pre>
 MCU_def = {

@@ -129,5 +129,5 @@ Available tool_specific attributes:
 - source_files_lib - libraries
 - mcu - MCU name as defined in the tool (each tool has different naming)
 - macros - tool specific macros
-- misc - this is a dictionary of all available options. The content depends on selected toolchain. Look at the specific tool wiki page for available options
+- misc - this is a dictionary of all available options. The content depends on selected toolchain. Look at the specific tool wiki page for available options.
 
