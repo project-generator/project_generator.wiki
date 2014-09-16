@@ -1,4 +1,4 @@
-Welcome on the wiki pages for the project generator repository. The objective of this wiki is to describe the embedded project generator for various IDE (from now on, let's call it tool).
+Welcome on the wiki pages for the embedded project generator repository. The objective of this wiki is to describe the generator for various IDE (from now on, let's call it tool).
 
 ### Background information
 

@@ -49,8 +49,6 @@ There is one project defined, named kl25z_blinky. It consists of 3 modules (3 ya
 How does kl25z_blinky projects list file look like?
 
 <pre>
-name:
-    - kl25z_blinky
 core:
     - cortex-m0+
 common:
@@ -109,8 +107,9 @@ Available arguments for export.py are :
 <pre>
 "-f", "--file", help="YAML projects file")
 "-p", "--project", help="Project to be generated")
-"-i", "--ide", help="Create project files for toolchain (uvision by default)")
+"-t", "--tool", help="Create project files for tool (uvision by default)")
 "-l", "--list", action="store_true", help="List projects defined in the project file.")
+"-b", "--build", action="store_true", help="Build defined projects."
 </pre>
 
 The parameter --file sets the project file, which defines a project/or list of projects to be generated. To select only one project to generate, use also -p argument.
@@ -120,7 +119,7 @@ For instance, to generate all projects within projects.yaml file, run it as foll
 project/tools>python project_generator/export.py -f records/projects.yaml
 </pre>
 
-The projects are genereted in the root directory, under the generated_projects.
+The projects are genereted in the root directory, under the generated_projects. Once project/projects generated, they can be built. Use argument -b to build them. This feature is usefull for automated testing for example.
 
 ### More information
 For further information, how to add a new MCU, a new IDE, or how data are parsed, look at the other available wiki pages.

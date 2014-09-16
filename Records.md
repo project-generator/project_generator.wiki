@@ -31,8 +31,6 @@ lpc1768_blinky:
 This is a unique record file. It defines specific attributs for specified project.
 
 <pre>
-name:
-    - lpc1768_blinky
 core:
     - cortex-m3
 common:
