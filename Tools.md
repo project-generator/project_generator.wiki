@@ -724,10 +724,42 @@ The IAR attributes are defined in the IAR definiton script file. If you want to 
     }
 </pre>
 
-<a name='makefile_gcc_arm'/>
-### Makefile (GCC ARM) attributes
+<a name='makefile'/>
+### Makefile attributes
 
 Currently supported :
     - optimization level
     - libraries
     - compiler options
+
+<a name='coide'/>
+### CoIDE attributes
+
+The CoIDE attributes are defined in the CoIDE definiton script file. If you want to use any of those settings, define them in the misc under tool specific attribute.
+
+<pre>
+    coide_settings = {
+        'Compile' : {
+            'OptimizationLevel' : 0,
+            'UserEditCompiler' : [],
+        },
+        'Link' : {
+            'DiscardUnusedSection' : 0,
+            'UseMemoryLayout' : 0,
+            'LTO' : 0,
+            'IsNewStartupCode' : 1,
+            'nostartfiles' : 0,
+        },
+        'User' : {
+            'UserRun' : {
+                'Before': '',
+                'After' : '',
+            }
+        },
+        'Output' : {
+            'OutputFileType' : 0,
+            'HEX' : 1,
+            'BIN' : 1,
+        }
+    }
+</pre>

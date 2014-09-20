@@ -1,6 +1,8 @@
 <a name='Contribution'/>
 Each tool has specific definition for MCU. To be able to have one generic template, that definition needs to be defined by a user, if it's not already in the tool's definition file. There's a dictionary named MCU_def which contains all supported MCU.
 
+Keep the name of the target the same as it is defined in the tool.
+
 <a name='uVision'/>
 uVision MCU definitions are located in the file uvision_definitions.py.
 
@@ -41,6 +43,43 @@ MCU_def = {
 }
 </pre>
 
-In the code above, LPC1768 is defined. To add a new target, create a new project in IAR, select your desired target, save the project. Then open the project in any text editor, and find the attribute OGChipSelectEditMenu. OGCoreOrChip should be set to 1, as Chip will be used. Be carefull with OGChipSelectEditMenu, it should be exact as in origin project. For instance, if there's a tab, use a tab character, not space. It won't be parsed correctly then.
+In the code above, LPC1768 is defined. To add a new target, create a new project in IAR, select your desired target, save the project. Then open the project in any text editor, and find the attribute OGChipSelectEditMenu. OGCoreOrChip should be set to 1, as Chip will be used. Be carefull with OGChipSelectEditMenu, it should be exact as in origin project. For instance, if there's a tab, use a tab character, not space. Otherwise, it won't be parsed correctly.
 
 Once you specified all needed information, test to build your project and check if the correct target is set in the IAR project.
+
+<a name='CoIDE'>
+CoIDE MCU definitions are located in the file coide_definitions.py.
+
+<pre>
+    'LPC1768' : {
+        'Device' : {
+            'manufacturerId' : 7,
+             'manufacturerName' : 'NXP',
+             'chipId' : 165,
+             'chipName' : 'LPC1768',
+        },
+        'DebugOption' : {
+            'defaultAlgorithm' : 'lpc17xx_512.elf',
+        },
+        'MemoryAreas' : {
+            'IROM1' : {
+                'size' : 0x00080000,
+                'startValue' : 0x00000000,
+            },
+            'IRAM1' : {
+                'size' : 0x00008000,
+                'startValue' : 0x10000000,
+            },
+            'IROM2' : {
+                'size' : 0x0,
+                'startValue' : 0x0,
+            },
+            'IRAM2' : {
+                'size' : 0x00008000,
+                'startValue' : 0x2007C000,
+            },
+        }
+    },
+</pre>
+
+LPC1768 MCU is defined above for CoIDE. To add a new target, create a new project in CoIDE, selec your target, save the project. Open the project file (.coproj) in the text editor, and search for all the information which is above. It's required to set the target properly. There is an information about ROM/RAM sizes, Flash algo used and Id numbers for the target.

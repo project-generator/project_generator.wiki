@@ -17,3 +17,8 @@ TBD
 
  Currently Makefile is not generic, is tailored to GCC ARM.
  The aim is to have one generic makefile.
+
+<a name='coide'/>
+### CoIDE template file
+
+TBD
