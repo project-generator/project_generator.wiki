@@ -4,6 +4,8 @@ Each tool has specific definition for MCU. To be able to have one generic templa
 Keep the name of the target the same as it is defined in the tool.
 
 <a name='uVision'/>
+### uVision
+
 uVision MCU definitions are located in the file uvision_definitions.py.
 
 <pre>
@@ -28,6 +30,8 @@ How to get all this information for a new mcu? Create a new project in uVision, 
 Once you specified all needed information, test to build your project and check if the correct target is set in the uVision project.
 
 <a name='IAR'/>
+### IAR
+
 IAR MCU definitions are located in the file iar_definitions.py.
 
 <pre>
@@ -48,6 +52,8 @@ In the code above, LPC1768 is defined. To add a new target, create a new project
 Once you specified all needed information, test to build your project and check if the correct target is set in the IAR project.
 
 <a name='CoIDE'>
+### CoIDE
+
 CoIDE MCU definitions are located in the file coide_definitions.py.
 
 <pre>
