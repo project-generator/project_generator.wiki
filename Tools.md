@@ -763,3 +763,8 @@ The CoIDE attributes are defined in the CoIDE definiton script file. If you want
         }
     }
 </pre>
+
+<a name='eclipse_make_gcc_arm'/>
+### Eclipse Makefile GNU ARM attributes
+
+As Eclipse project is based on Makefile, the attributes are the same as for Makefile.

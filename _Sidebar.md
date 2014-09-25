@@ -13,6 +13,7 @@
   * [[IAR attributes | Tools#wiki-iar]]
   * [[Makefile (GCC ARM) - attributes | Tools#wiki-makefile]]
   * [[CoIDE (GCC ARM) - attributes | Tools#wiki-coide]]
+  * [[Eclipse (GCC ARM) - attributes | Tools#wiki-eclipse_make_gcc_arm]]
 
 * [[Adding new target | Contribution]]
  * [[uVision | Contribution#wiki-uVision]]
@@ -24,3 +25,4 @@
   * [[IAR template file | Templates#wiki-iar]]
   * [[Makefile | Templates#wiki-makefile]]
   * [[CoIDE | Templates#wiki-coide]]
+  * [[Eclipse | Templates#wiki-eclipse_make_gcc_arm]]

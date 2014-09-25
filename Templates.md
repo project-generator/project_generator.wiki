@@ -22,3 +22,8 @@ TBD
 ### CoIDE template file
 
 TBD
+
+<a name='eclipse_make_gcc_arm'/>
+### Eclipse Makefile GNU ARM template file
+
+TBD

@@ -1,3 +1,7 @@
+By default, the project generator is set to be placed 2 folders deep from root. Like project_root/tools/project_generator. This dependency is set in the default settings (PROJECT_ROOT). So if you want to place it anywhere else,
+create user_settings script file and change PROJECT_ROOT path.
+
+Step 1 (optional if you haven't changed PROJECT_ROOT)
 Firstly, create a tools directory in your project root. Navigate inside tools, where you clone this repository.  You can create a submodule within your current project. To read more about submodule,  visit link or look at the example provided : [Git submodules](http://www.git-scm.com/book/en/Git-Tools-Submodules)
 
 Clone the repository to tools directory:
@@ -119,7 +123,24 @@ For instance, to generate all projects within projects.yaml file, run it as foll
 project/tools>python project_generator/export.py -f records/projects.yaml
 </pre>
 
-The projects are genereted in the root directory, under the generated_projects. Once project/projects generated, they can be built. Use argument -b to build them. This feature is usefull for automated testing for example.
+The projects are genereted by default in the root directory, under the generated_projects. Once project/projects generated, they can be built. Use argument -b to build them. This feature is usefull for automated testing for example.
+
+To redirect the export output, define project_dir in the project:
+<pre>
+common:
+    project_dir:
+        path:
+            - example/blinky
+tool_specific:
+    uvision:
+        project_dir:
+            name:
+                - uvision
+        mcu:
+            - MKL25Z128xxx4
+</pre>
+
+The code above redirects the export to example/blinky/uvision for uvision tool. The name can be also set in the common area.
 
 ### More information
 For further information, how to add a new MCU, a new IDE, or how data are parsed, look at the other available wiki pages.

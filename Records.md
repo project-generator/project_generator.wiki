@@ -36,8 +36,6 @@ core:
 common:
     include_paths:
         - examples/blinky
-    source_paths:
-        - examples/blinky
     source_files:
         - examples/blinky/main.cpp
     macros:
@@ -54,8 +52,6 @@ common:
     group_name:
         lpc1768_cmsis
     include_paths:
-        - targets/cmsis/TARGET_NXP/TARGET_LPC176X
-    source_paths:
         - targets/cmsis/TARGET_NXP/TARGET_LPC176X
     source_files:
             - targets/cmsis/TARGET_NXP/TARGET_LPC176X/cmsis_nvic.c
@@ -87,15 +83,16 @@ common:
         - MY_NEW_MACRO
 </pre>
 
-Available common  attributes:
+Available common attributes:
 
  -   group name - name of the group (virtual dir), used by IDE to group files
  -   include_paths - include paths
- -   source_paths - source paths
+ -   source_paths - source paths (optional, not currently used)
  -   source_files - source files
  -   source_files_obj - object files
  -   source_files_lib - libraries
  -   macros - macros
+ -   project_dir - the export path. It should define name and path
 
 <a name='Tool_specific_attributes'/>
 ### Tool specific attributes
@@ -120,7 +117,7 @@ tool_specific:
 Available tool_specific attributes:
 
 - linker_file - linker command file
-- source_paths - source paths
+- source_paths - source paths - are optional, not used currently
 - include_paths - include paths
 - source_files - source files (any of .c, .cpp, .s)
 - source_files_obj - object files
@@ -128,4 +125,5 @@ Available tool_specific attributes:
 - mcu - MCU name as defined in the tool (each tool has different naming)
 - macros - tool specific macros
 - misc - this is a dictionary of all available options. The content depends on selected toolchain. Look at the specific tool wiki page for available options.
+- project_dir - the export path. It should define name and path
 
