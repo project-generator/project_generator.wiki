@@ -26,6 +26,36 @@ projects:
         - records/projects/lpc1768_blinky.yaml
 </pre>
 
+<a name='Enviroment_Settings'/>
+### Settings in the projects list file
+
+If you want to use build feature, the paths need to be set, in case the default one don't match your settings.
+
+This are the default settings (taken from settings script file):
+<pre>
+        def __init__(self):
+        """ This are default enviroment settings for build tools. To override,
+        define them in the projects.yaml file. """
+        self.paths = {}
+        self.paths['uvision'] = os.environ.get('UV4') or join('C:', sep,
+            'Keil', 'UV4', 'UV4.exe')
+        self.paths['iar'] = os.environ.get('IARBUILD') or join(
+            'C:', sep, 'Program Files (x86)',
+            'IAR Systems', 'Embedded Workbench 7.0',
+            'common', 'bin', 'IarBuild.exe')
+        self.paths['gcc'] = os.environ.get('ARM_GCC_PATH') or ''
+</pre>
+
+To overwrite for example uvision path, define the the projects.yaml file:
+<pre>
+projects:
+    your projects defined here
+
+settings:
+    uvision:
+        - /usr/desktop/armcc/bin-5.0.3/
+</pre>
+
 <a name='Project_definition_file'/>
 ### Project definition file
 
