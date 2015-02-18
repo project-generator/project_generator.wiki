@@ -16,7 +16,7 @@ uC99:
     - enable
 </pre>
 
-An option which can have multiple values, is set accordingy to the number set. For example optimization for IAR can be None, Low, High.
+An option which can have multiple values, is set accordingly to the number defined. For example optimization for IAR can be None, Low, High.
 If Optim set to 0, it's None. If set to 1, it's Low.
 
 <a name='uvision'/>

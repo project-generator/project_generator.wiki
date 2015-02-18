@@ -1,31 +1,25 @@
-By default, the project generator is set to be placed 2 folders deep from root. Like project_root/tools/project_generator. This dependency is set in the default settings (PROJECT_ROOT). So if you want to place it anywhere else,
-create user_settings script file and change PROJECT_ROOT path.
+Project generator is now on [pypi - project generator](https://pypi.python.org/pypi/project_generator). You can download it from there or use the github repository as a submodule in your project (a read about submodules [Git submodules](http://www.git-scm.com/book/en/Git-Tools-Submodules)). Let's assume you have a project and want to generate projects.
 
-Step 1 (optional if you haven't changed PROJECT_ROOT)
-Firstly, create a tools directory in your project root. Navigate inside tools, where you clone this repository.  You can create a submodule within your current project. To read more about submodule,  visit link or look at the example provided : [Git submodules](http://www.git-scm.com/book/en/Git-Tools-Submodules)
+Step 1
+Firstly, there is the main record file, which is called by default projects.yaml. It can be placed anywhere, although it is wise to place it in the root directory, to be visible.
 
-Clone the repository to tools directory:
-<pre>
-project/tools> git clone https://github.com/0xc0170/project_generator.
-</pre>
 This is how the directory tree for project generator should look like
 <pre>
 +---project
     +---folders
-    +---tools
-        +---project_generator
-        +---records
+    +---records
+    +---projects.yaml
 </pre>
 
-There is the folder records. What does it include? There should be defined records for projects. The location can be anywhere, but recommended to be in tools as they are bounded to project_generator.
+There is the folder records. What does it include? There should be defined records for projects.
 
-What is it record?
+What is it, a record?
 
 Record is YAML file which describes a project as a list of modules. There should be a file with a project/all projects. Each project has own record, to describe requirements for the project. The project consists of modules.
-A module is a list of files, which share same attributes.
+A module is a list of files, which share the same attributes.
 
 Projects list file
-It defines all projects available for repository. It can consist of one or more projects. Each project includes other records - one project definition file and many modules.
+It defines all projects available for repository. It can consist of one or more projects. Each project includes other records - one project definition file and many modules. It can define also enviroment settings as paths for builders, for example gcc arm path or any other tool. The enviroments settings are set to default values which might not match your settings.
 
 Project definition file
 This is a unique record file. It defines specific attributs for specified project.
@@ -42,10 +36,11 @@ Important note, **all paths in records require to be defined with a full path (f
 As a first step, create a record of projects list file.
 
 <pre>
-kl25z_blinky:
-    - tools/records/kl25z_cmsis.yaml
-    - tools/records/kl25z_target.yaml
-    - tools/records/kl25z_blinky.yaml
+projects:
+    kl25z_blinky:
+        - records/kl25z_cmsis.yaml
+        - records/kl25z_target.yaml
+        - records/kl25z_blinky.yaml
 </pre>
 
 There is one project defined, named kl25z_blinky. It consists of 3 modules (3 yaml records).
@@ -53,9 +48,9 @@ There is one project defined, named kl25z_blinky. It consists of 3 modules (3 ya
 How does kl25z_blinky projects list file look like?
 
 <pre>
-core:
-    - cortex-m0+
 common:
+    board:
+        - frdm-kl25z
     include_paths:
         - examples/blinky
     source_paths:
@@ -66,8 +61,6 @@ common:
         - ALLOWED_GENERIC_TICKER
 tool_specific:
     uvision:
-        mcu:
-            - MKL25Z128xxx4
         macros:
             - MY_NICE_MACRO_VALID_ONLY_FOR_UVISION
         misc:
@@ -109,18 +102,20 @@ There's main file export.py, which accepts arguments. For more help, type export
 
 Available arguments for export.py are :
 <pre>
-"-f", "--file", help="YAML projects file")
-"-p", "--project", help="Project to be generated")
-"-t", "--tool", help="Create project files for tool (uvision by default)")
-"-l", "--list", action="store_true", help="List projects defined in the project file.")
-"-b", "--build", action="store_true", help="Build defined projects."
+"-f", "--file", help="YAML projects file"
+"-p", "--project", help="Project to be generated"
+"-t", "--tool", help="Create project files for tool (uvision by default)"
+"-l", "--list", help="List projects defined in the project file."
+"-b", "--build", help="Build defined projects."
+"--version", help="Display version."
 </pre>
 
-The parameter --file sets the project file, which defines a project/or list of projects to be generated. To select only one project to generate, use also -p argument.
+The parameter --file sets the project file, which defines a project/or list of projects to be generated. If it is in the root and named projects.yaml, the -f is not required.
+To select only one project to generate, use -p argument.
 
-For instance, to generate all projects within projects.yaml file, run it as follows:
+For instance, to generate all projects within projects.yaml file for IAR, run it as follows:
 <pre>
-project/tools>python project_generator/export.py -f records/projects.yaml
+project_generator -f projects.yaml -t iar
 </pre>
 
 The projects are genereted by default in the root directory, under the generated_projects. Once project/projects generated, they can be built. Use argument -b to build them. This feature is usefull for automated testing for example.
@@ -136,8 +131,6 @@ tool_specific:
         project_dir:
             name:
                 - uvision
-        mcu:
-            - MKL25Z128xxx4
 </pre>
 
 The code above redirects the export to example/blinky/uvision for uvision tool. The name can be also set in the common area.

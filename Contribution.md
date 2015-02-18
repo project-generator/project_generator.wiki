@@ -1,4 +1,18 @@
 <a name='Contribution'/>
+## Board name
+To generalize MCU's, there's a board definition available. The board name does not change based on the tool used. There's file board_definitions, where are all boards supported defined. There's a dictionary which translates the board name to the tool's specific MCU name. An example from the board definitions file:
+
+<pre>
+        'frdm-k20d50m': {
+            'uvision': 'MK20DX128xxx5',
+            'gcc' : 'cortex-m4',
+        },
+</pre>
+
+If a project defines frdm-k20d50m as board, the proper mcu settings will be set for a tool.
+
+## MCU
+
 Each tool has specific definition for MCU. To be able to have one generic template, that definition needs to be defined by a user, if it's not already in the tool's definition file. There's a dictionary named MCU_def which contains all supported MCU.
 
 Keep the name of the target the same as it is defined in the tool.

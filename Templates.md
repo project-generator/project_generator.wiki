@@ -1,6 +1,6 @@
 <a name='Templates'/>
 
-Project templates are located in the templates directory. Each tool has own template.
+Project templates are located in the templates directory. Each tool has own template. The template should be generic enough to provide all options availabe.
 
 <a name='uvision'/>
 ### uVision template file

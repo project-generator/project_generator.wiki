@@ -13,16 +13,17 @@ Important note, **all paths in records require to be defined with a full path (f
 It defines all projects available for repository. It can consist of one or more projects. Each project includes other records - one project definition file and many modules.
 
 <pre>
-k20_blinky:
-    - tools/records/common.yaml
-    - tools/records/k20_cmsis.yaml
-    - tools/records/k20_target.yaml
-    - tools/records/projects/k20_blinky.yaml
-lpc1768_blinky:
-    - tools/records/common.yaml
-    - tools/records/lpc1768_cmsis.yaml
-    - tools/records/lpc1768_target.yaml
-    - tools/records/projects/lpc1768_blinky.yaml
+projects:
+    k20_blinky:
+        - records/common.yaml
+        - records/k20_cmsis.yaml
+        - records/k20_target.yaml
+        - records/projects/k20_blinky.yaml
+    lpc1768_blinky:
+        - records/common.yaml
+        - records/lpc1768_cmsis.yaml
+        - records/lpc1768_target.yaml
+        - records/projects/lpc1768_blinky.yaml
 </pre>
 
 <a name='Project_definition_file'/>
@@ -31,9 +32,9 @@ lpc1768_blinky:
 This is a unique record file. It defines specific attributs for specified project.
 
 <pre>
-core:
-    - cortex-m3
 common:
+    board:
+        - mbed-lpc1768
     include_paths:
         - examples/blinky
     source_files:
@@ -85,6 +86,7 @@ common:
 
 Available common attributes:
 
+ -   board - the platform to be used. This serves as an entry for specific MCU and its settings for tools. There's board definition file, where you can add a new board, and then MCU definitions
  -   group name - name of the group (virtual dir), used by IDE to group files
  -   include_paths - include paths
  -   source_paths - source paths (optional, not currently used)
@@ -122,7 +124,7 @@ Available tool_specific attributes:
 - source_files - source files (any of .c, .cpp, .s)
 - source_files_obj - object files
 - source_files_lib - libraries
-- mcu - MCU name as defined in the tool (each tool has different naming)
+- mcu - MCU name as defined in the tool (each tool has different naming). This can overwrite board definition. For example if you have a specific MCU, use this option to define MCU
 - macros - tool specific macros
 - misc - this is a dictionary of all available options. The content depends on selected toolchain. Look at the specific tool wiki page for available options.
 - project_dir - the export path. It should define name and path
