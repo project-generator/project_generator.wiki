@@ -119,7 +119,7 @@ Available common attributes:
  -   board - the platform to be used. This serves as an entry for specific MCU and its settings for tools. There's board definition file, where you can add a new board, and then MCU definitions
  -   group name - name of the group (virtual dir), used by IDE to group files
  -   include_paths - include paths
- -   source_paths - source paths (optional, not currently used)
+ -   source_paths - source paths (optional, not currently used as it is derived from sources)
  -   source_files - source files
  -   source_files_obj - object files
  -   source_files_lib - libraries
