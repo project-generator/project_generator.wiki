@@ -3,7 +3,7 @@ Project generator is now on [pypi - project generator](https://pypi.python.org/p
 Step 1
 Firstly, there is the main record file, which is called by default projects.yaml. It can be placed anywhere, although it is wise to place it in the root directory, to be visible.
 
-This is how the directory tree for project generator should look like
+This is how the directory tree for project generator can look like
 <pre>
 +---project
     +---folders
@@ -18,11 +18,30 @@ What is it, a record?
 Record is YAML file which describes a project as a list of modules. There should be a file with a project/all projects. Each project has own record, to describe requirements for the project. The project consists of modules.
 A module is a list of files, which share the same attributes.
 
-Projects list file
+Projects yaml file
 It defines all projects available for repository. It can consist of one or more projects. Each project includes other records - one project definition file and many modules. It can define also enviroment settings as paths for builders, for example gcc arm path or any other tool. The enviroments settings are set to default values which might not match your settings.
 
+This is an example of the main record:
+
+<pre>
+projects:
+    my_project:
+        - main.yamll
+
+settings:
+    projects:
+        - uvision.yaml
+        - iar.yaml
+    tool:
+        iar:
+            path:
+                - path to iar
+</pre>
+
+It defines the projects available in a repository, and provides additional settings, like setting path to tools (iar above) and setttings valid for all projects (they can be specified per project, in most cases they are the same per repository).
+
 Project definition file
-This is a unique record file. It defines specific attributs for specified project.
+This is a unique record file. It defines specific attributes for specified project.
 
 A module file
 This is a file which defines a module. A module is bunch of files with common attributes. For instance, if there are target specific files, we can create a new module named target_specific.yaml file and define all attributes specific for that module.
@@ -49,7 +68,7 @@ How does kl25z_blinky projects list file look like?
 
 <pre>
 common:
-    board:
+    target:
         - frdm-kl25z
     include_paths:
         - examples/blinky
@@ -96,26 +115,18 @@ The other 2 yaml records file (cmsis, target) follow the same syntax, they defin
 
 ### How to generate a project
 
-**All scripts should be run from the projects tools directory**
+**pgen should be run from the project's root**
 
-There's main file export.py, which accepts arguments. For more help, type export.py --help, to see all available options.
-
-Available arguments for export.py are :
-<pre>
-"-f", "--file", help="YAML projects file"
-"-p", "--project", help="Project to be generated"
-"-t", "--tool", help="Create project files for tool (uvision by default)"
-"-l", "--list", help="List projects defined in the project file."
-"-b", "--build", help="Build defined projects."
-"--version", help="Display version."
-</pre>
-
-The parameter --file sets the project file, which defines a project/or list of projects to be generated. If it is in the root and named projects.yaml, the -f is not required.
-To select only one project to generate, use -p argument.
+There are 5 main commands, each one of them have subcommands available:
+- list - to list all projects
+- init - to create a project record from a directory
+- export - to export a project
+- update - to update pgen definitions which are downloaded to a user directory
+- clean - to clean generated projects
 
 For instance, to generate all projects within projects.yaml file for IAR, run it as follows:
 <pre>
-project_generator -f projects.yaml -t iar
+pgen -f projects.yaml -t iar
 </pre>
 
 The projects are genereted by default in the root directory, under the generated_projects. Once project/projects generated, they can be built. Use argument -b to build them. This feature is usefull for automated testing for example.
@@ -138,4 +149,4 @@ The code above redirects the export to example/blinky/uvision for uvision tool. 
 ### More information
 For further information, how to add a new MCU, a new IDE, or how data are parsed, look at the other available wiki pages.
 
-Sharing is caring - If you find an issue, any limitation, or possible improvements, please report it here on github. Any feedback is appreciated !
+Sharing is caring - If you find an issue, any limitation, or possible improvements, please report it on github. Any feedback is appreciated !

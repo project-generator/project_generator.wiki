@@ -2,9 +2,9 @@
 
 Records are written using YAML syntax. There are 3 types of records
 
- 1. Projects list file
- 2. Project definition file
- 3. Module file
+ 1. Projects list file (usually projects.yaml)
+ 2. Project definition file (the main project file which defines name of the project, board..)
+ 3. Module file (a module of source files and include paths)
 
 Important note, **all paths in records require to be defined with a full path (from the root directory)**.
 
@@ -52,8 +52,10 @@ projects:
     your projects defined here
 
 settings:
-    uvision:
-        - /usr/desktop/armcc/bin-5.0.3/
+    tool:
+        uvision:
+            path:
+                - /usr/desktop/armcc/bin-5.0.3/
 </pre>
 
 <a name='Project_definition_file'/>
@@ -63,7 +65,7 @@ This is a unique record file. It defines specific attributs for specified projec
 
 <pre>
 common:
-    board:
+    target:
         - mbed-lpc1768
     include_paths:
         - examples/blinky
@@ -116,11 +118,11 @@ common:
 
 Available common attributes:
 
- -   board - the platform to be used. This serves as an entry for specific MCU and its settings for tools. There's board definition file, where you can add a new board, and then MCU definitions
+ -   target - the platform to be used. This serves as an entry for specific MCU and its settings for tools. There's board definition file, where you can add a new board, and then MCU definitions
  -   group name - name of the group (virtual dir), used by IDE to group files
  -   include_paths - include paths
  -   source_paths - source paths (optional, not currently used as it is derived from sources)
- -   source_files - source files
+ -   source_files - source files (can be a folder - all files added or specified source files)
  -   source_files_obj - object files
  -   source_files_lib - libraries
  -   macros - macros

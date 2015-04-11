@@ -1,6 +1,6 @@
-Welcome on the wiki pages for the embedded project generator repository. The objective of this wiki is to describe the generator for various IDE (from now on, let's call it a tool).
+Welcome on the wiki pages for the embedded project generator repository. The objective of this wiki is to describe the generator for various IDE (from now on, let's call it a tool). Project generator might be reference here as pgen.
 
-This guide is for v0.4. There's currently ongoing development for v0.5, which will bring external definitions and improved modularity.
+The wiki is for pgen v0.5.5.
 
 ### Background information
 

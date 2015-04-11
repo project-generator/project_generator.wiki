@@ -1,15 +1,13 @@
 <a name='Contribution'/>
-## Board name
-To generalize MCU's, there's a board definition available. The board name does not change based on the tool used. There's file board_definitions, where are all boards supported defined. There's a dictionary which translates the board name to the tool's specific MCU name. An example from the board definitions file:
 
-<pre>
-        'frdm-k20d50m': {
-            'uvision': 'MK20DX128xxx5',
-            'gcc' : 'cortex-m4',
-        },
-</pre>
+Status: outdated, needs an update for v0.5 where all these definitions are external.
 
-If a project defines frdm-k20d50m as board, the proper mcu settings will be set for a tool.
+## Target definitions
+To generalize MCU's, there's a target definition available. The target name does not change based on the tool used. There's file board_definitions, where are all boards supported defined. There's a dictionary which translates the target name to the tool's specific MCU name.
+
+If a project defines frdm-k20d50m as target, the proper mcu settings will be set for a tool.
+
+The definitions are located [here](https://github.com/0xc0170/project_generator_definitions). They are pulled to a user directory. There are defined targets and mcu. If you want to add a new target or mcu, please send a pull request to the definitions repository.
 
 ## MCU
 
