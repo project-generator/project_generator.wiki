@@ -3,13 +3,13 @@ Project generator is now on [pypi - project generator](https://pypi.python.org/p
 Step 1
 Firstly, there is the main record file, which is called by default projects.yaml. It can be placed anywhere, although it is wise to place it in the root directory, to be visible.
 
-This is how the directory tree for project generator can look like
-<pre>
+This is how the directory tree for project generator can look like:
+```
 +---project
     +---folders
     +---records
     +---projects.yaml
-</pre>
+```
 
 There is the folder records. What does it include? There should be defined records for projects.
 
@@ -23,20 +23,17 @@ It defines all projects available for repository. It can consist of one or more 
 
 This is an example of the main record:
 
-<pre>
+```
 projects:
     my_project:
-        - main.yamll
+        - main.yaml
 
 settings:
-    projects:
-        - uvision.yaml
-        - iar.yaml
     tool:
         iar:
             path:
                 - path to iar
-</pre>
+```
 
 It defines the projects available in a repository, and provides additional settings, like setting path to tools (iar above) and setttings valid for all projects (they can be specified per project, in most cases they are the same per repository).
 
@@ -50,29 +47,29 @@ Once you set up records (list of projects, project file and modules), start usin
 
 Important note, **all paths in records require to be defined with a full path (from the root directory)**.
 
-### Create records for a project
+### Create the main record file (projects.yaml)
 
 As a first step, create a record of projects list file.
 
-<pre>
+```
 projects:
     kl25z_blinky:
         - records/kl25z_cmsis.yaml
         - records/kl25z_target.yaml
         - records/kl25z_blinky.yaml
-</pre>
+```
 
-There is one project defined, named kl25z_blinky. It consists of 3 modules (3 yaml records).
+There is one project defined, named kl25z_blinky. It consists of 3 records.
 
 How does kl25z_blinky projects list file look like?
 
-<pre>
+```
 common:
+    output:
+        - exe #this is default , can be lib
     target:
         - frdm-kl25z
     include_paths:
-        - examples/blinky
-    source_paths:
         - examples/blinky
     source_files:
         - examples/blinky/main.cpp
@@ -95,8 +92,6 @@ tool_specific:
                 OneElfS:
                     - enable
     gcc_arm:
-        mcu:
-            - MKL25Z128xxx4
         misc:
             libraries:
                 - m
@@ -108,14 +103,16 @@ tool_specific:
                 - ggdb
                 - Wall
                 - fno-strict-aliasing
-</pre>
+```
 
 The KL25Z blinky project is defined for uVision and GCC ARM. There are common attributes (generic) and tool specific. Each ide has own attributes, which are parsed by specific ide parser class. The common attributes are parsed by yaml parser class.
 The other 2 yaml records file (cmsis, target) follow the same syntax, they define linker file, core files and target specific files as a driver for kl25z for example. Once we have records defined, we should be able to generate a project.
 
+You can list sources or directories which gets then expanded to all sources within that directory. If a record does not define any include path, they get derived from source directories (source directories are taken from sources automatically).
+
 ### How to generate a project
 
-**pgen should be run from the project's root**
+**pgen should be run from the project's root **
 
 There are 5 main commands, each one of them have subcommands available:
 - list - to list all projects
@@ -125,14 +122,15 @@ There are 5 main commands, each one of them have subcommands available:
 - clean - to clean generated projects
 
 For instance, to generate all projects within projects.yaml file for IAR, run it as follows:
-<pre>
+```
 pgen -f projects.yaml -t iar
-</pre>
+```
 
 The projects are genereted by default in the root directory, under the generated_projects. Once project/projects generated, they can be built. Use argument -b to build them. This feature is usefull for automated testing for example.
 
 To redirect the export output, define project_dir in the project:
-<pre>
+
+```
 common:
     project_dir:
         path:
@@ -142,7 +140,7 @@ tool_specific:
         project_dir:
             name:
                 - uvision
-</pre>
+```
 
 The code above redirects the export to example/blinky/uvision for uvision tool. The name can be also set in the common area.
 

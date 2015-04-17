@@ -2,6 +2,8 @@
 
 Project templates are located in the templates directory. Each tool has own template. The template should be generic enough to provide all options availabe.
 
+The data are injected via python module jinja2. Please look at them, they are fairly simple for some tools, or more advanced for some
+
 <a name='uvision'/>
 ### uVision template file
 
@@ -25,5 +27,10 @@ TBD
 
 <a name='eclipse_make_gcc_arm'/>
 ### Eclipse Makefile GNU ARM template file
+
+TBD
+
+<a name='sublime'/>
+### Sublime Text
 
 TBD

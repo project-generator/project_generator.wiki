@@ -4,17 +4,17 @@ Each tool has specific settings. This section describes what options are availab
 The value for each attribute depends on the tool definition.
 
 An option which supports multiple options should be defined as:
-<pre>
+```
 Misccontrols:
     - debug
     -g
-</pre>
+```
 
 An option which has just 2 values, can be enabled/disabled:
-<pre>
+```
 uC99:
     - enable
-</pre>
+```
 
 An option which can have multiple values, is set accordingly to the number defined. For example optimization for IAR can be None, Low, High.
 If Optim set to 0, it's None. If set to 1, it's Low.
@@ -24,7 +24,7 @@ If Optim set to 0, it's None. If set to 1, it's Low.
 
 The uVision attributes are defined in the uvision definitions script file. If you want to use any of those settings, define them in the misc under tool specific attribute.
 
-<pre>
+```
 tool_specific:
     uvision:
         misc:
@@ -41,11 +41,11 @@ tool_specific:
                     - enable
                 OneElfS:
                     - enable
-</pre>
+```
 
 The example above sets C/C++ settings. Like Optimization to 1, C99 Mode enable and One Elf section per function.
 
-<pre>
+```
 uvision_settings = {
     # C/C++ settings
     'Cads' : {
@@ -259,14 +259,14 @@ uvision_settings = {
         'FcArmLst' : 0,
     }
 }
-</pre>
+```
 
 <a name='iar'/>
 ### IAR attributes
 
 The IAR attributes are defined in the IAR definiton script file. If you want to use any of those settings, define them in the misc under tool specific attribute.
 
-<pre>
+```
     iar_settings = {
         'Variant' : {
             'state' : 0,
@@ -722,7 +722,7 @@ The IAR attributes are defined in the IAR definiton script file. If you want to 
             'state' : 0,
         },
     }
-</pre>
+```
 
 <a name='makefile'/>
 ### Makefile attributes
@@ -737,7 +737,7 @@ Currently supported :
 
 The CoIDE attributes are defined in the CoIDE definiton script file. If you want to use any of those settings, define them in the misc under tool specific attribute.
 
-<pre>
+```
     coide_settings = {
         'Compile' : {
             'OptimizationLevel' : 0,
@@ -762,7 +762,7 @@ The CoIDE attributes are defined in the CoIDE definiton script file. If you want
             'BIN' : 1,
         }
     }
-</pre>
+```
 
 <a name='eclipse_make_gcc_arm'/>
 ### Eclipse Makefile GNU ARM attributes
