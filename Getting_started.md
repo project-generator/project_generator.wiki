@@ -129,8 +129,10 @@ There are 5 main commands, each one of them have subcommands available:
 
 For instance, to generate all projects within projects.yaml file for IAR, run it as follows:
 ```
-pgen -f projects.yaml -t iar
+pgen export -f projects.yaml -t iar
 ```
+
+To enable debug messages, use -v after pgen , for example pgen -v -v -v export, which should raise logging level to debug.
 
 The projects are genereted by default in the root directory, under the generated_projects. Once project/projects generated, they can be built. Use argument -b to build them. This feature is usefull for automated testing for example.
 
