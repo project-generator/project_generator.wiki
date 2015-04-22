@@ -37,6 +37,12 @@ settings:
 
 It defines the projects available in a repository, and provides additional settings, like setting path to tools (iar above) and setttings valid for all projects (they can be specified per project, in most cases they are the same per repository).
 
+To define paths (needed for building projects), you can use projects.yaml file to define them as shown above, or use enviroment variables. If they are not defined, the defaults will be used. These build tools are available currently:
+
+- UV4
+- IARBUILD
+- ARM_GCC_PATH
+
 Project definition file
 This is a unique record file. It defines specific attributes for specified project.
 
