@@ -157,6 +157,7 @@ settings:
     output_dir:
         - output/$tool$/$project_name$
 ```
+
 $tool$, $project_name$ and $target$ are keywords available for output dir, so a user can change the behaviour depending on a project. Without defining output_dir, generated_projects/$tool$_$project_name$ is used.
 
 The code above redirects the export to example/blinky/uvision for uvision tool. The name can be also set in the common area.
