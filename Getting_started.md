@@ -25,23 +25,19 @@ This is an example of the main record:
 
 ```
 projects:
-    my_project:
-        - main.yaml
+    my_first_project: #name of the project
+        - main.yaml   # list of yaml files it includes
 
 settings:
-    tool:
+    tools:
         iar:
             path:
                 - path to iar
+            template:
+                - project.ewp #template project to be used for all projects
 ```
 
 It defines the projects available in a repository, and provides additional settings, like setting path to tools (iar above) and setttings valid for all projects (they can be specified per project, in most cases they are the same per repository).
-
-To define paths (needed for building projects), you can use projects.yaml file to define them as shown above, or use enviroment variables. If they are not defined, the defaults will be used. These build tools are available currently:
-
-- UV4
-- IARBUILD
-- ARM_GCC_PATH
 
 Project definition file
 This is a unique record file. It defines specific attributes for specified project.
@@ -72,12 +68,12 @@ How does kl25z_blinky projects list file look like?
 ```
 common:
     output:
-        - exe #this is default , can be lib
+        - exe #this is default ,you can ommit this, can be lib
     target:
         - frdm-kl25z
-    include_paths:
+    includes:
         - examples/blinky
-    source_files:
+    sources:
         - examples/blinky/main.cpp
     macros:
         - ALLOWED_GENERIC_TICKER
@@ -85,18 +81,6 @@ tool_specific:
     uvision:
         macros:
             - MY_NICE_MACRO_VALID_ONLY_FOR_UVISION
-        misc:
-            Cads:
-                MiscControls:
-                    - --debug
-                    - -g
-                    - --gnu
-                Optim:
-                    - 1
-                uC99:
-                    - enable
-                OneElfS:
-                    - enable
     gcc_arm:
         misc:
             libraries:
@@ -120,11 +104,14 @@ You can list sources or directories which gets then expanded to all sources with
 
 **pgen should be run from the project's root **
 
-There are 5 main commands, each one of them have subcommands available:
+There are 7 main commands, each one of them have subcommands available:
+- flash - to flash a project
 - list - to list all projects
+- update - to update default definitions source directory
 - init - to create a project record from a directory
 - export - to export a project
 - update - to update pgen definitions which are downloaded to a user directory
+- build - to build a project
 - clean - to clean generated projects
 
 For instance, to generate all projects within projects.yaml file for IAR, run it as follows:

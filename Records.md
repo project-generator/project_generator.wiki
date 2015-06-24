@@ -91,9 +91,9 @@ This is a unique record file. It defines specific attributs for specified projec
 common:
     target:
         - mbed-lpc1768
-    include_paths:
+    includes:
         - examples/blinky
-    source_files:
+    sources:
         - examples/blinky/main.cpp
         - source/direc
     macros:
@@ -109,17 +109,14 @@ This is a file which defines a module. A module is bunch of files with common at
 
 ```
 common:
-    group_name:
-        - lpc1768_cmsis
-    include_paths:
+    includes:
         - targets/cmsis/TARGET_NXP/TARGET_LPC176X
-    source_files:
-        - targets/cmsis/TARGET_NXP/TARGET_LPC176X/cmsis_nvic.c
+    sources:
+        lpc1768_cmsis:
+            - targets/cmsis/TARGET_NXP/TARGET_LPC176X/cmsis_nvic.c
 tool_specific:
     gcc_arm:
-        source_paths:
-            - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM
-        source_files:
+        sources:
             - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM/startup_LPC17xx.s
         linker_file:
             - targets/cmsis/TARGET_NXP/TARGET_LPC176X/TOOLCHAIN_GCC_ARM/LPC1768.ld
@@ -136,9 +133,10 @@ Common attributes are generic, so any file, macro or path defined as common, wil
 common:
     group_name:
         - my_new_group
-    source_files:
-        - source.c
-        - assembly_file.s
+    sources:
+        my_new_group:
+            - source.c
+            - assembly_file.s
     macros:
         - MY_NEW_MACRO
 ```
@@ -147,11 +145,8 @@ Available common attributes:
 
  -   target - the platform to be used. This serves as an entry for specific MCU and its settings for tools. There's board definition file, where you can add a new board, and then MCU definitions
  -   group name - name of the group (virtual dir), used by IDE to group files
- -   include_paths - include paths
- -   source_paths - source paths (OPTIONAL, not currently used as it is derived from sources)
- -   source_files - source files (can be a folder - all files added or specified source files)
- -   source_files_obj - object files
- -   source_files_lib - libraries
+ -   includes - include paths
+ -   sources - source files - code, object files or libraries (can be a folder - all files added or specified source files)
  -   macros - macros
  -   project_dir - the export path. It should define name and path
 
@@ -163,28 +158,22 @@ As an example, each tool has own the linker command file. If there's a project s
 
 ```
 tool_specific:
-    source_files:
+    sources:
         - source.c
         - assembly_file.s
     linker_file:
         - linker.ld
     macros:
         - MY_NEW_MACRO
-    misc:
-        optimization:
-            - O3
 ```
 
 Available tool_specific attributes:
 
 - linker_file - linker command file
 - source_paths - source paths (OPTIONAL, not currently used as it is derived from sources)
-- include_paths - include paths
-- source_files - source files (any of .c, .cpp, .s)
-- source_files_obj - object files
-- source_files_lib - libraries
-- mcu - MCU name as defined in the tool (each tool has different naming). This can overwrite board definition. For example if you have a specific MCU, use this option to define MCU
+- includes - include paths
+- sources - source files (any of .c, .cpp, .s, .obj, .lib, .ar)
+- target - target name
 - macros - tool specific macros
-- misc - this is a dictionary of all available options. The content depends on selected toolchain. Look at the specific tool wiki page for available options.
 - project_dir - the export path. It should define name and path
 
