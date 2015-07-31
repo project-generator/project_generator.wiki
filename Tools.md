@@ -4,10 +4,11 @@ Each tool has specific settings. This section describes what options are availab
 The value for each attribute depends on the tool definition.
 
 An option which supports multiple options should be defined as:
+
 ```
 Misccontrols:
-    - debug
-    -g
+- debug
+-g
 ```
 
 <a name='uvision'/>
@@ -20,18 +21,19 @@ Not needed, they are taken from the project template.
 
 Not needed, they are taken from the project template.
 
-<a name='makefile'/>
-### Makefile attributes
-
-Currently supported :
-    - optimization level
-    - libraries
-    - compiler options
-
 <a name='coide'/>
 ### CoIDE attributes
 
 Not needed, they are taken from the project template.
+
+<a name='makefile'/>
+### Makefile attributes
+
+Currently supported :
+
+- optimization level
+- libraries
+- compiler options
 
 <a name='eclipse_make_gcc_arm'/>
 ### Eclipse Makefile GNU ARM attributes

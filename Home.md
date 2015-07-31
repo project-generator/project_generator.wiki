@@ -1,24 +1,28 @@
-Welcome on the wiki pages for the embedded project generator repository. The objective of this wiki is to describe the generator for various IDE (from now on, let's call it a tool). Project generator might be reference here as pgen.
+Welcome on the wiki pages for the embedded project generator repository. Project generator might be reference here as pgen.
 
-The wiki is for pgen v0.6.
+Project generator is now on [pypi - project generator](https://pypi.python.org/pypi/project_generator). You can download it from there or use the github repository as a submodule in your project (a read about submodules [Git submodules](http://www.git-scm.com/book/en/Git-Tools-Submodules)).
 
-### Background information
+The wiki is for pgen v0.7.
 
-Many times I had to start from scratch, when creating a new project in IAR, uVision or any other available tool. It is time consuming, cumbersome and a person needs to remember quite a details about when and how to set settings.
-When you add one file to a common folder, all projects needs to be updated. Or port a project to new IDE, do I have to create a nw project and add all files there? To test a project with different optimization, do I have to create the same project multiply times?
-Not anymore! The project generator simplifies the development, as the change is required in records, once they are created.
+## Pgen commands
+
+There are 6 main commands, many of them have subcommands available:
+- export - to export a project
+- build - to build a project
+- list - to list targets, tools or projects
+- init - to create a project record from a directory
+- clean - to clean generated projects
+- import - provide a valid project for extracting mcu definition to yaml format
 
 ### Start generating
 
-For starters, read our [[Getting started guide | Getting_started]].
+For starters, read our [[Getting started guide | Getting_started]] - how to use pgen for your project using yaml files.
 
-### Detailed view
-
-Check sidebar with all available wiki pages. There are pages which describe entire project generator.
+If you are interested in how to interact with pgen in python (use it in your module), please look at internal design documentation [[Design document | Design_document]]
 
 ### Want to add a new target?
 
-Look at the project generator definitions, which can be found on [pgen definitions repo](https://github.com/0xc0170/project_generator_definitions). There's Readme which describes all details.
+Look at the project generator definitions, which can be found on [pgen definitions repo](https://github.com/project-generator/project_generator_definitions). There's Readme file which describes all details.
 
 ### Contact us
 

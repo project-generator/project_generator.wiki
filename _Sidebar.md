@@ -7,6 +7,8 @@
   * [[Module file | Records#wiki-Module_file]]
   * [[Common attributes | Records#wiki-Common_attributes]]
   * [[Tool specific attributes | Records#wiki-Tool_specific_attributes]]
+  * [[Full project record example | Records#wiki-Full_project_record]]
+  * [[Full projects.yaml example  | Records#wiki-Full_projects_record]]
 
 * [[Tools]]
   * [[uVision attributes | Tools#wiki-uvision]]
@@ -21,3 +23,5 @@
   * [[Makefile | Templates#wiki-makefile]]
   * [[CoIDE | Templates#wiki-coide]]
   * [[Eclipse | Templates#wiki-eclipse_make_gcc_arm]]
+
+* [[Design document | Design_document]]

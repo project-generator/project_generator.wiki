@@ -1,4 +1,6 @@
-Project generator is now on [pypi - project generator](https://pypi.python.org/pypi/project_generator). You can download it from there or use the github repository as a submodule in your project (a read about submodules [Git submodules](http://www.git-scm.com/book/en/Git-Tools-Submodules)). Let's assume you have a project and want to generate projects.
+### Introduction to pgen yaml files
+
+Let's assume you have a project and want to generate projects.
 
 Step 1
 Firstly, there is the main record file, which is called by default projects.yaml. It can be placed anywhere, although it is wise to place it in the root directory, to be visible.
@@ -25,16 +27,16 @@ This is an example of the main record:
 
 ```
 projects:
-    my_first_project: #name of the project
-        - main.yaml   # list of yaml files it includes
+  my_first_project: #name of the project
+  - main.yaml   # list of yaml files it includes
 
 settings:
-    tools:
-        iar:
-            path:
-                - path to iar
-            template:
-                - project.ewp #template project to be used for all projects
+  tools:
+    iar:
+      path:
+      - path to iar
+      template:
+      - project.ewp #template project to be used for all projects
 ```
 
 It defines the projects available in a repository, and provides additional settings, like setting path to tools (iar above) and setttings valid for all projects (they can be specified per project, in most cases they are the same per repository).
@@ -55,10 +57,10 @@ As a first step, create a record of projects list file.
 
 ```
 projects:
-    kl25z_blinky:
-        - records/kl25z_cmsis.yaml
-        - records/kl25z_target.yaml
-        - records/kl25z_blinky.yaml
+  kl25z_blinky:
+  - records/kl25z_cmsis.yaml
+  - records/kl25z_target.yaml
+  - records/kl25z_blinky.yaml
 ```
 
 There is one project defined, named kl25z_blinky. It consists of 3 records.
@@ -67,32 +69,32 @@ How does kl25z_blinky projects list file look like?
 
 ```
 common:
-    output:
-        - exe #this is default ,you can ommit this, can be lib
-    target:
-        - frdm-kl25z
-    includes:
-        - examples/blinky
-    sources:
-        - examples/blinky/main.cpp
-    macros:
-        - ALLOWED_GENERIC_TICKER
+  output:
+  - exe #this is default ,you can ommit this, can be lib
+  target:
+  - frdm-kl25z
+  includes:
+  - examples/blinky
+  sources:
+  - examples/blinky/main.cpp
+  macros:
+  - ALLOWED_GENERIC_TICKER
+
 tool_specific:
-    uvision:
-        macros:
-            - MY_NICE_MACRO_VALID_ONLY_FOR_UVISION
-    gcc_arm:
-        misc:
-            libraries:
-                - m
-                - nosys
-            optimization:
-                - O1
-            compiler_options:
-                - g
-                - ggdb
-                - Wall
-                - fno-strict-aliasing
+  uvision:
+    macros:
+    - MY_NICE_MACRO_VALID_ONLY_FOR_UVISION
+  gcc_arm:
+  misc:
+    libraries:
+    - m
+    - nosys
+    optimization:
+    - O1
+    compiler_options:
+    - g
+    - ggdb
+    - Wall
 ```
 
 The KL25Z blinky project is defined for uVision and GCC ARM. There are common attributes (generic) and tool specific. Each ide has own attributes, which are parsed by specific ide parser class. The common attributes are parsed by yaml parser class.
@@ -104,19 +106,10 @@ You can list sources or directories which gets then expanded to all sources with
 
 **pgen should be run from the project's root **
 
-There are 7 main commands, each one of them have subcommands available:
-- flash - to flash a project
-- list - to list all projects
-- update - to update default definitions source directory
-- init - to create a project record from a directory
-- export - to export a project
-- update - to update pgen definitions which are downloaded to a user directory
-- build - to build a project
-- clean - to clean generated projects
+For instance, to generate all projects within projects.yaml file for IAR ARM, run it as follows:
 
-For instance, to generate all projects within projects.yaml file for IAR, run it as follows:
 ```
-pgen export -f projects.yaml -t iar
+pgen export -f projects.yaml -t iar_arm
 ```
 
 To enable debug messages, use -v after pgen , for example pgen -v -v -v export, which should raise logging level to debug.
@@ -127,29 +120,24 @@ To redirect the export output, define project_dir in the project:
 
 ```
 common:
-    project_dir:
-        path:
-            - example/blinky
+  export_dir:
+  - example/blinky
 tool_specific:
-    uvision:
-        project_dir:
-            name:
-                - uvision
+  uvision:
+  export_dir:
+  - uvision
 ```
 
 Or for all projects, use in the projects.yaml file
 
 ```
 settings:
-    output_dir:
-        - output/$tool$/$project_name$
+  export_dir:
+  - output/{tool}/{project_name}
 ```
 
-$tool$, $project_name$ and $target$ are keywords available for output dir, so a user can change the behaviour depending on a project. Without defining output_dir, generated_projects/$tool$_$project_name$ is used.
+{tool}, {project_name} and {target} are keywords available for output dir, so a user can change the behaviour depending on a project. Without defining export_dir, pgen exports to generated_projects/{tool}_{project_name}.
 
 The code above redirects the export to example/blinky/uvision for uvision tool. The name can be also set in the common area.
-
-### More information
-For further information, how to add a new MCU, a new IDE, or how data are parsed, look at the other available wiki pages.
 
 Sharing is caring - If you find an issue, any limitation, or possible improvements, please report it on github. Any feedback is appreciated !
