@@ -14,6 +14,8 @@ There are 6 main commands, many of them have subcommands available:
 - clean - to clean generated projects
 - import - provide a valid project for extracting mcu definition to yaml format
 
+More description can be found in [[Commands]]
+
 ### Start generating
 
 For starters, read our [[Getting started guide | Getting_started]] - how to use pgen for your project using yaml files.

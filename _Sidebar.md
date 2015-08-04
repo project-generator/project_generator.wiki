@@ -24,4 +24,6 @@
   * [[CoIDE | Templates#wiki-coide]]
   * [[Eclipse | Templates#wiki-eclipse_make_gcc_arm]]
 
+* [[Commands]]
+
 * [[Design document | Design_document]]
