@@ -100,7 +100,7 @@ common:
   - TARGET_LPC1768
 ```
 
-All valid source files will be added to source files from source/direc.
+All valid source files will be added to source files from source/direc directory.
 
 <a name='Module_file'/>
 ### Module file
@@ -143,12 +143,15 @@ common:
 
 Available common attributes:
 
- -   target - the platform to be used. This serves as an entry for specific MCU and its settings for tools. There's board definition file, where you can add a new board, and then MCU definitions
- -   group name - name of the group (virtual dir), used by IDE to group files
- -   includes - include paths
- -   sources - source files - code, object files or libraries (can be a folder - all files added or specified source files)
- -   macros - macros
- -   project_dir - the export path. It should define name and path
+- target - the platform to be used or mcu. Please look at progen definitions for available targets/mcu
+- includes - include files/folders. They can be grouped (virtual directories)
+- sources - source files - code, object files or libraries (can be a folder - all files added or specified source files). They can be grouped (virtual directories)
+- macros - macros
+- export_dir - the export path. It should define name and path
+- build_dir - directory for output (build directory)
+- debugger - debugger selection
+- output_type - executable or library
+- tools_supported - tools which are supported by a project
 
 <a name='Tool_specific_attributes'/>
 ### Tool specific attributes
@@ -170,13 +173,11 @@ tool_specific:
 Available tool_specific attributes:
 
 - linker_file - linker command file
-- source_paths - source paths (OPTIONAL, not currently used as it is derived from sources)
-- includes - include paths
-- sources - source files (any of .c, .cpp, .s, .obj, .lib, .ar)
-- target - target name
-- macros - tool specific macros
-- project_dir - the export path. It should define name and path
-
+- includes - include files/folders
+- sources - source files/folders
+- macros - macros
+- export_dir - the export path
+- template - template project file (.ewp, .uvproj or any other tool project file)
 
 <a name='Full_project_record'/>
 ### Project record with all options
@@ -187,7 +188,7 @@ common:
   output:
   - lib
 
-  #Tools supported by this project - optional. Enables to use pgen export and this tools
+  #Tools supported by this project - optional. Enables to use progen export and this tools
   # are used for this project only
   tools_supported:
   - iar_arm
@@ -204,7 +205,7 @@ common:
   - projects
 
   target:
-  - mbed-lpc1768
+  - mbed-lpc1768 #lpc1768 is also valid (=mcu)
 
   includes:
   - examples/blinky
@@ -223,10 +224,16 @@ tool_specific:
     # use this project file
     template:
     - project.uvproj
+    misc:
+      cxx_flags:
+      - --gnu
 
     iar:
       template:
       - project.ewp
+      misc:
+      asm_flags:
+      - --some_valid_asm_flag
 
     coide:
       template:
@@ -237,16 +244,15 @@ tool_specific:
         macros:
         - TOOLCHAIN_ARM_GCC
         misc:
-          libraries:
+          standard_libraries:
           - c
           - nosys
-          optimization:
-          - O1
           compiler_options:
-          - g
-          - ggdb
-          - Wall
-          - fno-strict-aliasing
+          - -O1
+          - -g
+          - -ggdb
+          - -Wall
+          - -fno-strict-aliasing
 ```
 
 <a name='Full_projects_record'/>
@@ -254,13 +260,12 @@ tool_specific:
 
 ```
 projects:
-  group_of_projects:
-    project_1:
-    - files.yaml
-    - settings.yaml
-    projecct_2:
-    - files2.yaml
-    - settings.yaml
+  project_1:
+  - files.yaml
+  - settings.yaml
+  projecct_2:
+  - files2.yaml
+  - settings.yaml
   project_3:
   - sources.yaml
 
