@@ -79,7 +79,7 @@ Misc options are supported. It can be c/cxx/asm/ld flags, common_flags, standard
 <a name='Add_new_tool'/>
 ## Add new tool
 
-There are two base classes for our tools, Tool and Exporter. They can be find in tools/tool.py file.
+There are two base classes for our tools, Tool and Exporter. They can be found in tools/tool.py file.
 They provide basic tool functionality, a new tool should inherit from this classes and provide own implementation of their methods.
 
 Lets implement a MyNewTool tool which we would like to add to progen tools. 
@@ -111,7 +111,7 @@ class MyNewTool(Tool, Exporter):
         return {'path': self.gen_files['path'], 'files': self.gen_files['this_file']}
 ```
 
-This should be a boilerplate for any tool in our system.
+This should be a boilerplate for any tool in progen.
 
 For generating a project, jinja2 template project file can be provided or python implementation which transforms data to a valid project file format (xml for instance). It's easier to start with jinja2 template file. Generate a valid project file in your tool.
 We need to find there where are source, includes, target, debugger and other data stored, to be able to inject progen data. For more info about what data progen uses,s look at Record wiki page.

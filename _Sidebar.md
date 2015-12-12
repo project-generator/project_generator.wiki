@@ -16,6 +16,8 @@
   * [[Makefile (GCC ARM) - attributes | Tools#wiki-makefile]]
   * [[CoIDE (GCC ARM) - attributes | Tools#wiki-coide]]
   * [[Eclipse (GCC ARM) - attributes | Tools#wiki-eclipse_make_gcc_arm]]
+  * [[Cmake (GCC ARM) - attributes | Tools#wiki-cmake]]
+  * [[Adding a new tool | Tools#add-new-tool]]
 
 * [[Templates]]
   * [[uVision template file | Templates#wiki-uvision]]
@@ -23,6 +25,9 @@
   * [[Makefile | Templates#wiki-makefile]]
   * [[CoIDE | Templates#wiki-coide]]
   * [[Eclipse | Templates#wiki-eclipse_make_gcc_arm]]
+  * [[Sublime | Templates#wiki-sublime]]
+  * [[CMake | Templates#wiki-cmake]]
+  * [[Visual studio | Templates#wiki-visual_studio]]
 
 * [[Targets]]
 
