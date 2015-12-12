@@ -75,3 +75,52 @@ As Eclipse project is based on Makefile, the attributes are the same as for Make
 As we are using custom cmake, there's no template support.
 
 Misc options are supported. It can be c/cxx/asm/ld flags, common_flags, standard_libraries.
+
+<a name='Add_new_tool'/>
+## Add new tool
+
+There are two base classes for our tools, Tool and Exporter. They can be find in tools/tool.py file.
+They provide basic tool functionality, a new tool should inherit from this classes and provide own implementation of their methods.
+
+Lets implement a MyNewTool tool which we would like to add to progen tools. 
+
+```
+class MyNewTool(Tool, Exporter):
+    def __init__(self, workspace, env_settings):
+        self.workspace = workspace
+        self.env_settings = env_settings
+
+    @staticmethod
+    def get_toolnames():
+        return ['my_new_tool']
+
+    @staticmethod
+    def get_toolchain():
+        return 'toolchain_name'
+
+    def export_project(self):
+        # any additional processing of progen data (workspace)
+        # generate files using Exporter methods gen_file_raw (write data to file)
+        # or using jinja2 gen_file_jinja
+        self.gen_files = self.gen_file_jinja(self.workspace)
+
+        # returns generated project files, important for any post processing or building 
+        return self.gen_Files
+
+    def get_generated_files(self):
+        return {'path': self.gen_files['path'], 'files': self.gen_files['this_file']}
+```
+
+This should be a boilerplate for any tool in our system.
+
+For generating a project, jinja2 template project file can be provided or python implementation which transforms data to a valid project file format (xml for instance). It's easier to start with jinja2 template file. Generate a valid project file in your tool.
+We need to find there where are source, includes, target, debugger and other data stored, to be able to inject progen data. For more info about what data progen uses,s look at Record wiki page.
+
+If you are interested in using python template implementation, this example might help you. To get a template to python, for instance using a project file written in xml format:
+
+```
+import xmltodict                                                               
+print xmltodict.parse(file('lpc1768_blinky.vcxproj.user'))  
+```
+
+Store the output from the file, and create a python dict vcxproj.user = output_here. This dictionary then can be used by our tool to inject progen data, do any preprocessing and transform data back to xml format, generate raw file. As an example, look at uvision or IAR which is implemented with this method.
