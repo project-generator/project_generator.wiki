@@ -8,14 +8,15 @@ Records are written using YAML syntax. There are 3 types of records
 
 Important notes about records:
 - **all paths in records require to be defined with a full path (from the root directory)**.
-- use backslash or forward slashes in paths, all paths are normalized based on the tools requirement.
-- everything is a list in yaml file a
-- common part is valid for any tool (thus named common)
+- use backslash or forward slashes in paths, all paths are normalized based on the tools requirement
+- everything is a list in yaml file
+- common is valid for any tool (thus named common)
 - tool_specific depends on the tool
+- use valid YAML syntax
 
 <a name='Projects_list_file'/>
 ### Projects list file
-It defines all projects available for repository. It can consist of one or more projects. Each project includes other records - one project definition file and many modules.
+It defines all projects available for repository. It can consist of one or more projects. Each project includes other records - one project definition file and modules files.
 
 ```
 projects:

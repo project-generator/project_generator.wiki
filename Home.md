@@ -1,10 +1,10 @@
 Welcome on the wiki pages for the embedded project generator repository. Project generator might be reference here as progen.
 
-The wiki is for progen v0.8.
+The wiki is for progen v0.8.x
 
 Project generator is on [pypi - project generator](https://pypi.python.org/pypi/project_generator). You can download it from there or use the github repository as a submodule in your project (a read about submodules [Git submodules](http://www.git-scm.com/book/en/Git-Tools-Submodules)).
 
-## Pgen commands
+## Progen commands
 
 There are 6 main commands, many of them have subcommands available:
 - generate - to generate a project
@@ -23,11 +23,9 @@ If you are interested in how to interact with progen in python (use it in your m
 
 ### Contributing
 
-For contributors, look at Targets and Tools pages where is described how to add a new tool or a target.
+For contributors, look at [[Targets]] and [[Tools]] pages where is described how to add a new tool or a target.
 
-### Contact us
-
-If you have not find all relevant information, your project does not work, or anything related to this project, create an issue here on github.
+Sharing is caring - If you find an issue, any limitation, or possible improvements, please report it on github. Any feedback is appreciated !
 
 EnjoY!
 

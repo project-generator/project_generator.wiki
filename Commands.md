@@ -1,7 +1,7 @@
 <a name='Commands'/>
 ### Commands
 
-There are 6 main commands, many of them have subcommands available:
+There are 5 main commands, many of them have subcommands available:
 - generate - to generate a project
 - build - to build a project
 - clean - to clean generated projects

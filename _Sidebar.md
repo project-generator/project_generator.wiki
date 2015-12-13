@@ -22,12 +22,12 @@
 * [[Templates]]
   * [[uVision template file | Templates#wiki-uvision]]
   * [[IAR template file | Templates#wiki-iar]]
-  * [[Makefile | Templates#wiki-makefile]]
-  * [[CoIDE | Templates#wiki-coide]]
-  * [[Eclipse | Templates#wiki-eclipse_make_gcc_arm]]
-  * [[Sublime | Templates#wiki-sublime]]
-  * [[CMake | Templates#wiki-cmake]]
-  * [[Visual studio | Templates#wiki-visual_studio]]
+  * [[Makefile template file | Templates#wiki-makefile]]
+  * [[CoIDE template file | Templates#wiki-coide]]
+  * [[Eclipse template file | Templates#wiki-eclipse_make_gcc_arm]]
+  * [[Sublime template file | Templates#wiki-sublime]]
+  * [[CMake template file | Templates#wiki-cmake]]
+  * [[Visual studio template file | Templates#wiki-visual_studio]]
 
 * [[Targets]]
 

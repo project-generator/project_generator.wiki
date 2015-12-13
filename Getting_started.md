@@ -39,7 +39,7 @@ settings:
       - project.ewp #template project to be used for all iar projects
 ```
 
-It defines the projects available in a repository, and provides additional settings, like setting path to tools (iar above) and setttings valid for all projects (they can be specified per project, in most cases they are the same per repository).
+It defines the projects available in a repository, and provides additional settings, like setting path to tools (iar above, this is used for building a project) and setttings valid for all projects (they can be specified per project, in most cases they are the same per repository).
 
 Project definition file
 This is a unique record file. It defines specific attributes for specified project.
@@ -138,5 +138,3 @@ settings:
 {tool}, {project_name} and {target} are keywords available for output dir, so a user can change the behaviour depending on a project. Without defining export_dir, progen exports to generated_projects/{tool}_{project_name}.
 
 The code above redirects the export to example/blinky/uvision for uvision tool. The name can be also set in the common area.
-
-Sharing is caring - If you find an issue, any limitation, or possible improvements, please report it on github. Any feedback is appreciated !
