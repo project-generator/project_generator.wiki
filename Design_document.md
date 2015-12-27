@@ -1,4 +1,4 @@
-## Pgen design document
+## Progen design document
 
 ** This is under construction **
 
@@ -64,9 +64,31 @@ project_settings = ProjectSettings()
 
 The main tool classes are Tool and Exporter, any tool class should inherit from these, and implement their methods. The Tool defines API for tools (toolchain, tool name). The Exporter defines API for generating projects.
 
+This is the boilerplate for a new tool, which any tool should implement (building is an optional):
+
 ```
-from .tool import Tool, Exporter
+from project_generator.tools.tool import Tool, Exporter
 
 class MyNewTool(Tool, Exporter):
-    pass
+    def __init__(self, workspace, env_settings):
+        # workspace or project
+        self.workspace = workspace
+        self.env_settings = env_settings
+
+    @staticmethod
+    def get_toolnames():
+        return ['toolname']
+
+    @staticmethod
+    def get_toolchain():
+        return 'toolchain'
+
+    def export_project(self):
+        # export a project here
+        return generated_files_dict
 ```
+
+##### Tool templates
+
+In the early versions of progen we used to have only jinja2 templates. They are easy to define to work with. Therefore is recommended to start with jinja2, and fill in the template with progen data. However, when tool is a bit more complicated (let's take an example uvision), means it provides many options, it becomes harder to implement all those options via jinja2 templates.
+Therefore various tools have no template file, the template is a python dictionary (parsed project file via python), which then is changed according to a user's template file or user's data. This requires some reverse engineering the project files. As result, it can provide 100 percent tool options coverage using not much code, as many of those options have some common patterns (one method can cover all debug/linker options for instance). For better understanding, look at how uvision is implemented. 
