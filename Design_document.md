@@ -15,21 +15,25 @@ from project_generator.generate import Generator
 
 # projects.yaml is a main record file
 generator = Generator('projects.yaml')
-# get a project named project_name
-project = next(Generator(projects_yaml).generate('project_name'))
+# get a project named project_name_1
+project1 = next(Generator(projects_yaml).generate('project_name_1'))
+
+# generate a project for IAR
+project1.generate('iar')
 ```
 
 ### Project
 
-The most important class is the project
+The most important class is the project.
 
 ```
 # create a new project
 project_settings = ProjectSettings()
-project = Project('name', project_dict, project_settings)
+project = Project('project_name', [project_dicts], project_settings)
+project.generate('iar')
 ```
 
-Project_dict can be either yaml files or python dictionaries.  If YAML files are passed, then they are parsed and project_dict are formed.
+project_dicts can be either yaml files or python dictionaries.  If YAML files are passed, then they are parsed and project_dict are formed.
 
 The project dictionaries are defined via ProjectTemplate classes. For a user, there's ProjectTemplate. To get a project template:
 
@@ -45,7 +49,6 @@ project_data['common']['name'] = my_name
 project_data['common']['sources'] = source_files
 
 ```
-
 
 ### Settings
 
