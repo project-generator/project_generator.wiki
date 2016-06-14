@@ -29,6 +29,8 @@
   * [[CMake template file | Templates#wiki-cmake]]
   * [[Visual studio template file | Templates#wiki-visual_studio]]
 
+* [[Tests]]
+
 * [[Targets]]
 
 * [[Commands]]

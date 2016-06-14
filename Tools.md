@@ -124,3 +124,8 @@ print xmltodict.parse(file('lpc1768_blinky.vcxproj.user'))
 ```
 
 Store the output from the file, and create a python dict vcxproj.user = output_here. This dictionary then can be used by our tool to inject progen data, do any preprocessing and transform data back to xml format, generate raw file. As an example, look at uvision or IAR which is implemented with this method.
+
+There are several tests that we strongly encourage you to add when adding a toolchain to progen.
+The tests that we recomend adding are a build test, located in ```tests/test_commands/test_build.py```;
+a tool supported test, ```located in tests/tests_tools_supported.py```;
+and a generation test in ```tests/test_tools/test_{toolchain}.py```.
