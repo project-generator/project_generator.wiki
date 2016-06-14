@@ -57,12 +57,21 @@ Not needed, they are taken from the project template.
 
 This tool does not provide any misc options, as it can't be invoked via command line like other tools.
 
-<a name='makefile'/>
-### Makefile attributes
+<a name='makefile_gcc'/>
+### Makefile (GCC ARM) attributes
 
 As we are using custom makefile, there's no template support.
 
 Misc options are supported. It can be c/cxx/asm/ld flags, common_flags, standard_libraries..
+
+<a name='makefile_armcc'/>
+### Makefile (ARMCC) attributes
+
+As we are using custom makefile, there's no template support.
+
+Misc options are supported.
+Look at armcc/armlink/armasm flags which are supported. For instance, a cxx_flag is --cpp11, which enables c++11.
+It can be c/cxx/asm/ld flags, common_flags, standard_libraries..
 
 <a name='eclipse_make_gcc_arm'/>
 ### Eclipse Makefile GNU ARM attributes
