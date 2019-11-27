@@ -17,7 +17,7 @@ uVision tool provides default template dictionary which is used in case a user d
 <a name='iar'/>
 ### IAR template file
 
-uVision tool provides default template dictionary which is used in case a user does not provide own project. The optional template file for a project is .ewp file.
+IAR tool provides default template dictionary which is used in case a user does not provide own project. The optional template file for a project is .ewp file.
 
 <a name='makefile'/>
 ### Makefile template file
