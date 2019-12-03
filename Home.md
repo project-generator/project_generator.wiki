@@ -1,17 +1,17 @@
 Welcome on the wiki pages for the embedded project generator repository. Project generator might be reference here as progen.
 
-The wiki is for progen v0.8.x
+The wiki is for progen v0.9.x
 
 Project generator is on [pypi - project generator](https://pypi.python.org/pypi/project_generator). You can download it from there or use the github repository as a submodule in your project (a read about submodules [Git submodules](http://www.git-scm.com/book/en/Git-Tools-Submodules)).
 
 ## Progen commands
 
 There are 6 main commands, many of them have subcommands available:
+- init - to create a project records from a directory
 - generate - to generate a project
-- build - to build a project
 - clean - to clean generated projects
 - list - to list targets, tools or projects
-- init - to create a project records from a directory
+- build - to build a project
 
 More description can be found in [[Commands]]
 
