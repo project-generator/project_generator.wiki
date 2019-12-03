@@ -2,13 +2,13 @@
 ### Commands
 
 There are 5 main commands, many of them have subcommands available:
+- init - to create a project record from a directory
 - generate - to generate a project
-- build - to build a project
 - clean - to clean generated projects
 - list - to list targets, tools or projects
-- init - to create a project record from a directory
+- build - to build a project
 
-It's advised if you are having problems with any commands, turn on the debug messages to see what is going on, that helps also for reporting bugs.
+It's advised if you are having problems with any commands, turn on the debug messages to see what is going on, that helps also for reporting bugs (use -v to enable verbose mode).
 
 ### generate
 
@@ -16,7 +16,7 @@ Export defined projects.
 
 Arguments:
 
-- -f - Projects.yaml file path
+- -f - projects.yaml file path
 - -p - The name of the project you want to generate. If not specified, all projects within projects in the projects.yaml are exported
 - -t - The tool name (uvision, iar and so on). If not specified, tools are checked in records (tool_supported).
 - -b - Build the exported project. Not every tool supportes building a project
@@ -29,7 +29,7 @@ This command currently exports first a project, then builds it. Not all tools su
 Arguments:
 - -f - Projects.yaml file path
 - -p - The name of the project you want to build. If not specified, all projects within projects in the projects.yaml are built
-- -c - copy sources (as it exports first, this is used for exporing prior building)
+- -c - copy sources to the exporter directory (as it exports first, this is used for exporing prior building). This option is good for providing completely exporter project (tarball for instance)
 
 ### list
 
