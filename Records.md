@@ -62,11 +62,11 @@ This are the default settings (taken from settings script file):
         """ This are default enviroment settings for build tools. To override,
         define them in the projects.yaml file. """
         self.paths = {}
-        self.paths['uvision'] = os.environ.get('UV4') or join('C:', sep,
-            'Keil', 'UV4', 'UV4.exe')
+        self.paths['uvision'] = os.environ.get('UV5') or join('C:', sep,
+            'Keil', 'UV5', 'UV5.exe')
         self.paths['iar'] = os.environ.get('IARBUILD') or join(
             'C:', sep, 'Program Files (x86)',
-            'IAR Systems', 'Embedded Workbench 7.0',
+            'IAR Systems', 'Embedded Workbench 8.0',
             'common', 'bin', 'IarBuild.exe')
         self.paths['gcc'] = os.environ.get('ARM_GCC_PATH') or ''
 ```
@@ -80,7 +80,7 @@ settings:
   tool:
     uvision:
       path:
-      - /usr/desktop/armcc/bin-5.0.3/
+      - /usr/desktop/armcc/bin-6.13.0/
 ```
 
 <a name='Project_definition_file'/>
@@ -101,7 +101,7 @@ common:
   - TARGET_LPC1768
 ```
 
-All valid source files will be added to source files from source/direc directory.
+All valid source files will be added to source files from source directory.
 
 <a name='Module_file'/>
 ### Module file
@@ -178,7 +178,15 @@ Available tool_specific attributes:
 - sources - source files/folders
 - macros - macros
 - export_dir - the export path
-- template - template project file (.ewp, .uvproj or any other tool project file)
+- template - template project file (.ewp, .uvprojx or any other tool project file)
+
+misc attributes (should be placed under tool_specific):
+
+- common_flags - applied to all (including linker, asm, etc. See below flags)
+- ld_flags - linker flags
+- asm_flags - assembler flags
+- c_flags - C flags
+- cxx_flags - C++ flags
 
 <a name='Full_project_record'/>
 ### Project record with all options
@@ -233,8 +241,8 @@ tool_specific:
       template:
       - project.ewp
       misc:
-      asm_flags:
-      - --some_valid_asm_flag
+        asm_flags:
+        - --some_valid_asm_flag
 
     coide:
       template:
@@ -248,7 +256,7 @@ tool_specific:
           standard_libraries:
           - c
           - nosys
-          compiler_options:
+          common_flags:
           - -O1
           - -g
           - -ggdb
