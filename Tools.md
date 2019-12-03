@@ -116,6 +116,9 @@ class MyNewTool(Tool, Exporter):
         # returns generated project files, important for any post processing or building 
         return self.gen_Files
 
+    def export_workspace(self):
+        # might not do anything as workspace might not be supported
+
     def get_generated_files(self):
         return {'path': self.gen_files['path'], 'files': self.gen_files['this_file']}
 ```
