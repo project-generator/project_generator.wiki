@@ -103,7 +103,7 @@ You can list sources or directories which gets then expanded to all sources with
 
 ### How to generate a project
 
-**progen should be run from the project's root **
+** progen should be run from the project's root **
 
 For instance, to generate all projects within projects.yaml file for IAR ARM, run it as follows:
 
@@ -135,6 +135,6 @@ settings:
   - output/{tool}/{project_name}
 ```
 
-{tool}, {project_name} and {target} are keywords available for output dir, so a user can change the behaviour depending on a project. Without defining export_dir, progen exports to generated_projects/{tool}_{project_name}.
+`{tool}`, `{project_name}` and `{target}` are keywords available for output dir, so a user can change the behaviour depending on a project. Without defining export_dir, progen exports to `generated_projects/{tool}_{project_name}`.
 
 The code above redirects the export to example/blinky/uvision for uvision tool. The name can be also set in the common area.
