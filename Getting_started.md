@@ -85,15 +85,15 @@ tool_specific:
     macros:
     - MY_NICE_MACRO_VALID_ONLY_FOR_UVISION
   gcc_arm:
-  misc:
-    standard_libraries:
-    - m
-    - nosys
-    compiler_options:
-    - O1
-    - -g
-    - -ggdb
-    - -Wall
+    misc:
+      standard_libraries:
+      - m
+      - nosys
+      common:
+      - O1
+      - -g
+      - -ggdb
+      - -Wall
 ```
 
 The KL25Z blinky project is defined for uVision and GCC ARM. There are common attributes (generic) and tool specific. Each ide has own attributes, which are parsed by specific ide parser class. The common attributes are parsed by yaml parser class.
