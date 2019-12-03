@@ -14,15 +14,21 @@ The quickest way to start is to use a valid project file, and insert jinja2. It 
 
 uVision tool provides default template dictionary which is used in case a user does not provide own project. The optional template file is .uvproj/.uvprojx file.
 
+Default templates for uVision: uvision.uvmpw, uvision.uvoptx and uvision.uvproj
+
 <a name='iar'/>
 ### IAR template file
 
 IAR tool provides default template dictionary which is used in case a user does not provide own project. The optional template file for a project is .ewp file.
 
+Default templates for IAR: iar.ewd, iar.ewp and iar.eww.
+
 <a name='makefile'/>
 ### Makefile template file
 
-Makefile temlate file is generic, tailored for arm gcc toolchains. It should provide all options for building a project.
+Makefile template file is generic. It should provide all options for building a project. There are non-generic, specific for each tool, like GCC ARM or ARMCC.
+
+Default template: makefile.tmpl
 
 <a name='coide'/>
 ### CoIDE template file
@@ -31,12 +37,16 @@ CoIDE tool provides default template dictionary which is used in case a user doe
 
 Progen uses jinja2 in this case as we were having difficulties to export valid project via xml.
 
+Default template: coide.coproj.tmpl
+
 <a name='eclipse_make_gcc_arm'/>
 ### Eclipse Makefile GNU ARM template file
 
 User's template not supported.
 
 Eclipse uses jinja2 predefined template file, which is used for exporting.
+
+Default template: eclipse.project.tmpl, eclipse_makefile.cproject.tmpl
 
 <a name='sublime'/>
 ### Sublime Text
@@ -45,14 +55,18 @@ User's template not supported.
 
 Sublime text uses jinja2 predefined template file, which is used for exporting.
 
+Default template: None
+
 <a name='cmake'/>
 ### CMake template file
 
-Currently Makefile is not generic, is tailored to GCC ARM, therefore templates are not available. There is misc option for make_gcc_arm and tools based on make_gcc_arm.
+We currently provide only CMake for GCC ARM.
 
-The aim is to have one generic makefile. We should look at CMake for example.
+Default template: cmakelistgccarm.tmpl
 
 <a name='visual_studio'/>
 ### Visual studio template file
 
 Visual studio template file is a jinja2 template. We generate 2 smaller files from python to xml, but the main project files are in jinja2.
+
+Default template: visual_studio.vcxproj.filters.tmpl, visual_studio.vcxproj.tmpl
