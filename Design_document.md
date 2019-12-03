@@ -27,13 +27,14 @@ project1.generate('iar')
 The most important class is the project.
 
 ```
-# create a new project
+# get default project settings
 project_settings = ProjectSettings()
+# create a new project
 project = Project('project_name', [project_dicts], project_settings)
 project.generate('iar')
 ```
 
-project_dicts can be either yaml files or python dictionaries.  If YAML files are passed, then they are parsed and project_dict are formed.
+project_dicts can be either YAML files or python dictionaries.  If YAML files are passed, then they are parsed and project_dict are formed.
 
 The project dictionaries are defined via ProjectTemplate classes. For a user, there's ProjectTemplate. To get a project template:
 
@@ -83,6 +84,9 @@ class MyNewTool(Tool, Exporter):
     def get_toolchain():
         return 'toolchain'
 
+    def export_workspace(self):
+        # might be empty if not supported
+
     def export_project(self):
         # export a project here
         return generated_files_dict
@@ -91,4 +95,5 @@ class MyNewTool(Tool, Exporter):
 ##### Tool templates
 
 In the early versions of progen we used to have only jinja2 templates. They are easy to define to work with. Therefore is recommended to start with jinja2, and fill in the template with progen data. However, when tool is a bit more complicated (let's take an example uvision), means it provides many options, it becomes harder to implement all those options via jinja2 templates.
+
 Therefore various tools have no template file, the template is a python dictionary (parsed project file via python), which then is changed according to a user's template file or user's data. This requires some reverse engineering the project files. As result, it can provide 100 percent tool options coverage using not much code, as many of those options have some common patterns (one method can cover all debug/linker options for instance). For better understanding, look at how uvision is implemented. 

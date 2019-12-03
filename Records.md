@@ -16,6 +16,7 @@ Important notes about records:
 
 <a name='Projects_list_file'/>
 ### Projects list file
+
 It defines all projects available for repository. It can consist of one or more projects. Each project includes other records - one project definition file and modules files.
 
 ```
@@ -49,7 +50,7 @@ projects:
   - *common_module
 ```
 
-common_module reference (*common_module) is expanded to a list of all yaml files. This enables to group records.
+common_module reference (`*common_module`) is expanded to a list of all yaml files. This enables to group records.
 
 <a name='Enviroment_Settings'/>
 ### Settings in the projects list file
