@@ -4,7 +4,7 @@ The wiki is for progen v0.9.x
 
 Project generator is on [pypi - project generator](https://pypi.python.org/pypi/project_generator). You can download it from there or use the github repository as a submodule in your project (a read about submodules [Git submodules](http://www.git-scm.com/book/en/Git-Tools-Submodules)).
 
-Good example how to use progen can be found [here](https://github.com/project-generator/project_generator_mbed_examples) 
+Good example how to use progen can be found [here](https://github.com/project-generator/project_generator_frdm_boards_example) 
 
 ## Progen commands
 
